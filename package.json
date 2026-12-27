@@ -14,7 +14,11 @@
     "db:list": "supabase migration list",
     "db:push:dry": "supabase db push --dry-run",
     "db:push": "supabase db push",
-    "db:types": "supabase gen types typescript --linked --schema public > types/database.types.ts"
+    "db:types": "supabase gen types typescript --linked --schema public > types/database.types.ts",
+    "db:local:start": "supabase start",
+    "db:local:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:test:new": "supabase test new"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
