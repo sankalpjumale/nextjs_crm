@@ -19,7 +19,14 @@ const serverSchema = z.object({
   //signing secret of clerk webhook endpoint, used to verify that /api/webhooks/clerk requests really come from clerk
   CLERK_WEBHOOK_SIGNING_SECRET: z.string().startsWith("whsec_", {
     message: "Must be the Signing Secret of the Clerk webhook endpoint (whsec_...)",
-  })
+  }),
+
+  LOG_LEVEL: z.enum(["debug", "info", "warn", "error", "silent"]).default("info"),
+  // safe by default: error lab is OFF unless explicitly enabled 
+  ENABLE_ERROR_LAB: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true")
 })
 
 //safe parse does not crash if invalid, it returns object for both success true or false
