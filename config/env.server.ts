@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 const serverSchema = z.object({
-  NODE_ENV: z
+  NODE_env: z
     .enum(["development", "test", "production"])
     .default("development"),
   
